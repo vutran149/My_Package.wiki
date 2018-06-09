@@ -1,3 +1,4 @@
+//---Setting---
 {
 	// The command to execute for the terminal, leave blank for the OS default
 	// See https://github.com/wbond/sublime_terminal#examples for examples
@@ -18,3 +19,10 @@
 	// null value to indicate that the environment variable should be unset.
 	"env": {}
 }
+//--------------------------------
+
+//---Key Bindings---
+[
+	//{ "keys": ["ctrl+shift+t"], "command": "open_terminal" },
+	//{ "keys": ["ctrl+shift+alt+t"], "command": "open_terminal_project_folder" }
+]
