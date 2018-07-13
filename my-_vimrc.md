@@ -65,6 +65,8 @@ set backupdir=D:\Backup\vim\_backup
 set clipboard+=unnamed
 "ignore case sensitive
 set ignorecase
+"completeopt
+set completeopt+=longest
 "--------------------------
 
 "Key map---------
