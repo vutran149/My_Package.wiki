@@ -1,6 +1,7 @@
 source $VIMRUNTIME/vimrc_example.vim
 source $VIMRUNTIME/mswin.vim
 behave mswin
+let $HOME=$VIM
 
 set diffexpr=MyDiff()
 function MyDiff()
@@ -41,27 +42,38 @@ syntax on
 set number
 set cc=80
 set nowrap
+"tab character
+set tabstop=2
+set softtabstop=2
+set shiftwidth=2
+set expandtab
+set autoindent
+set smarttab
 "turn off error sound
 set noerrorbells visualbell
 "Undofile dir
-set undodir=D:\Backup\vim\_undo
-"set noundofile
+"set undodir=D:\Backup\vim\_undo
+set noundofile
 "Swap file dir
-"set dir=D:\Backup\vim\_swap
-set noswapfile
+set dir=D:\Backup\vim\_swap
+"set noswapfile
 "Backup dir
-"set backup
-"set backupdir=D:\Backup\vim\_backup
-set nobackup
+set backup
+set backupdir=D:\Backup\vim\_backup
+"set nobackup
 "use the clipboards of vim and win
 set clipboard+=unnamed
+"ignore case sensitive
+set ignorecase
 "--------------------------
 
 "Key map---------
-nnoremap <CR> o<Esc>
 nnoremap <S-CR> O<Esc>
 "escape insert mode without <Esc>
 inoremap jj <Esc>
+"vim buffer
+"let mapleader = ","
+"nnoremap <leader>b :ls<cr>
 "----------------
 
 "pathogen---------------
@@ -73,6 +85,7 @@ execute pathogen#infect()
 let mapleader = ","
 nmap <leader>n :NERDTreeToggle<cr>
 nmap <leader>fn :NERDTreeFocus<cr>
+nmap <leader>r :NERDTreeFind<cr>
 "autocmd VimEnter * NERDTree
 "----------------------------------
 
@@ -83,8 +96,31 @@ let g:tabman_focus = '<leader>ft'
 "---------------------------
 
 "Airline--------------------
-"let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#tabline#enabled = 0
+let g:airline#extensions#tabline#show_tabs = 1
 "---------------------------
 
-"Tag list-------------------
-"set Tlist_Ctags_Cmd=D:\Software\Vim\ctags.exe
+"GitGutter---
+let g:gitgutter_async=0
+set updatetime=2000
+"------------
+
+"CtrlP---
+"find from working dir
+let g:ctrlp_working_path_mode = 'a'
+"only match file name
+let g:ctrlp_by_filename = 1
+"--------
+
+"grepper---
+" enable highlight
+"let g:grepper.highlight = 1
+let g:grepper = { 'highlight': 1 }
+"----------
+
+"QFEnter---
+let g:qfenter_keymap = {}
+let g:qfenter_keymap.open = ['o']
+let g:qfenter_keymap.vopen = ['v']
+let g:qfenter_keymap.hopen = ['h']
+let g:qfenter_keymap.topen = ['t']
